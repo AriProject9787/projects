@@ -40,6 +40,7 @@
       transition: var(--transition);
       line-height: 1.6;
       padding-bottom: 40px;
+      overflow-x: hidden;
     }
 
     a {
@@ -160,12 +161,131 @@
     }
 
     .countdown {
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--primary);
-      background: rgba(108, 99, 255, 0.1);
-      padding: 5px 12px;
-      border-radius: 20px;
+      background: rgba(108, 99, 255, 0.08);
+      padding: 8px 12px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      border: 1px solid rgba(108, 99, 255, 0.18);
+    }
+
+    .countdown-date {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted-light);
+    }
+
+    body.dark .countdown-date {
+      color: var(--text-muted-dark);
+    }
+
+    .countdown-grid {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .countdown-unit {
+      background: rgba(108, 99, 255, 0.14);
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-width: 40px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    body.dark .countdown-unit {
+      background: rgba(139, 133, 255, 0.18);
+      color: #b4b0ff;
+    }
+
+    /* Footer & Admin Login Button */
+    footer {
+      text-align: center;
+      margin: 30px auto 10px;
+      padding: 18px 20px;
+      max-width: 900px;
+      color: var(--text-muted-light);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    body.dark footer {
+      color: var(--text-muted-dark);
+    }
+
+    .admin-footer-btn {
+      width: auto;
+      margin: 0;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #1e293b, #334155);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .admin-footer-btn:hover {
+      background: linear-gradient(135deg, var(--primary), #8B85FF);
+    }
+
+    /* User Delete Account Section */
+    .account-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 15px;
+      align-items: center;
+    }
+
+    .account-actions-bar .logout-btn {
+      flex: 1;
+      min-width: 140px;
+      margin: 0;
+    }
+
+    .delete-account-btn {
+      flex: 1;
+      min-width: 180px;
+      margin: 0;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+    }
+
+    .delete-account-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .delete-status-banner {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #b45309;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    body.dark .delete-status-banner {
+      color: #fbbf24;
     }
 
     /* Navbar */
@@ -456,12 +576,60 @@
 
       .birthday-card {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
+        align-items: stretch;
+        gap: 12px;
+        padding: 16px;
       }
 
       .countdown {
-        align-self: flex-start;
+        align-self: stretch;
+        align-items: flex-start;
+      }
+
+      .countdown-grid {
+        justify-content: flex-start;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: 96%;
+        padding: 16px 14px;
+        margin: 12px auto;
+        border-radius: 14px;
+      }
+
+      h2 {
+        font-size: 1.45rem;
+      }
+
+      input, select, button {
+        padding: 12px;
+        font-size: 15px;
+        min-height: 44px;
+      }
+
+      .nav-links {
+        width: min(260px, 85vw);
+      }
+
+      .countdown-unit {
+        flex: 1;
+        min-width: 52px;
+        padding: 5px 6px;
+      }
+
+      .modal-content {
+        width: 94% !important;
+        padding: 18px !important;
+        max-height: 90vh;
+        overflow-y: auto;
       }
     }
 
@@ -806,13 +974,83 @@
     }
 
     #sendWishModal .preset-img {
-      width: 80px;
-      height: 60px;
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
       object-fit: cover;
-      border-radius: 8px;
       cursor: pointer;
-      border: 2px solid transparent;
+      border: 3px solid transparent;
       transition: all 0.2s;
+    }
+
+    .undo-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .undo-bar button {
+      flex: 1;
+      min-width: 120px;
+      margin: 0;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-undo {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-undo:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .remove-item-btn {
+      width: auto;
+      margin: 0;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      border-radius: 6px;
+      background: #ef4444;
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .item-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .wish-size-meter {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(108, 99, 255, 0.06);
+      border: 1px solid rgba(108, 99, 255, 0.2);
+      font-size: 0.82rem;
+    }
+
+    .wish-size-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.3);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .wish-size-fill {
+      height: 100%;
+      width: 0%;
+      background: #22c55e;
+      transition: width 0.25s ease, background 0.25s ease;
     }
 
     /* Tabs in Send Wish Modal */
@@ -1178,7 +1416,10 @@
         <div id="memories-inputs">
           <!-- Dynamically added -->
         </div>
-        <button onclick="addMemoryField()" class="add-more-btn">+ Add Another Memory</button>
+        <div class="undo-bar">
+          <button type="button" onclick="addMemoryField()" class="add-more-btn">+ Add Memory</button>
+          <button type="button" id="undoMemoryBtn" onclick="undoMemoryAction()" class="btn-undo" disabled>↩️ Undo Memory</button>
+        </div>
       </div>
 
       <!-- Tab: Plans -->
@@ -1196,7 +1437,21 @@
         <div id="surprises-inputs">
           <!-- Dynamically added -->
         </div>
-        <button onclick="addWishField()" class="add-more-btn">+ Add Another Wish</button>
+        <div class="undo-bar">
+          <button type="button" onclick="addWishField()" class="add-more-btn">+ Add Wish</button>
+          <button type="button" id="undoWishBtn" onclick="undoWishAction()" class="btn-undo" disabled>↩️ Undo Wish</button>
+        </div>
+      </div>
+
+      <!-- Firestore Memory Size Meter -->
+      <div class="wish-size-meter" id="wishSizeMeter">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span id="wishSizeText">📦 Firestore Memory: 0 KB / 950 KB</span>
+          <span id="wishSizeStatus" style="font-weight:600; color:#22c55e;">OK</span>
+        </div>
+        <div class="wish-size-track">
+          <div class="wish-size-fill" id="wishSizeFill"></div>
+        </div>
       </div>
 
       <div style="display: flex; gap: 10px; margin-top: 20px; border-top: 1px solid #ddd; padding-top: 15px;">
@@ -1219,7 +1474,7 @@
     </select>
     <label>
       <center><input type="checkbox" id="termsCheckbox" /></center>
-      <center>I agree to the <a class="link" href="terms.html" target="_blank">Terms and Conditions</a></center>
+      <center>I agree to the Terms and Conditions</center>
     </label>
     <button id="signupBtn">Sign Up</button>
     <div class="link" onclick="toggleView('login')">Already have an account? Login</div>
@@ -1244,10 +1499,7 @@
       <div class="nav-links" id="navLinks">
         <a href="#" class="nav-link">Home</a>
         <a href="template/index.html" target="_blank" class="nav-link" style="color: var(--primary); font-weight: 600;">🎨 Wish Templates</a>
-        <a href="about.html" target="_blank" class="nav-link">About</a>
         <a href="https://ariproject9787.github.io/portfolio/" target="_blank" class="nav-link">Developer</a>
-        <a href="terms.html" target="_blank" class="nav-link">Terms</a>
-        <a href="contact.html" target="_blank" class="nav-link">Contact</a>
         <a href="b-day.apk" download class="nav-link">⬇ Download APK</a>
         <a href="admin.html" id="adminNavLink" class="nav-link" style="display:none; color: var(--primary); font-weight: 600;">🛡️ Admin</a>
         <button class="logout-btn">Logout</button>
@@ -1343,11 +1595,35 @@
       <button id="addBtn">Add Celebration Event ✨</button>
     </div>
 
-    <button class="logout-btn">Logout</button>
+    <div class="account-actions-bar">
+      <button class="logout-btn">Logout</button>
+      <button id="deleteAccountBtn" class="delete-account-btn" style="display:none;" onclick="requestAccountDeletion()">🗑️ Delete Account</button>
+    </div>
+    <div id="deleteStatusBanner" class="delete-status-banner">
+      ⏳ Account deletion request sent to Admin. Your account will be deleted once Admin approves.
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="modal-overlay" style="display: none;" onclick="if(event.target === this) closeAdminLoginModal()">
+    <div class="modal-content" style="max-width: 420px;">
+      <h3 style="margin-bottom: 10px;">🛡️ Admin Login</h3>
+      <p style="font-size: 0.85rem; color: var(--text-muted-light); text-align: center; margin-bottom: 14px;">
+        Sign in with an administrator account to access the Admin Control Panel.
+      </p>
+      <input type="email" id="adminLoginEmail" placeholder="Admin Email" />
+      <input type="password" id="adminLoginPassword" placeholder="Admin Password" />
+      <div id="adminLoginError" style="color: #ef4444; font-size: 0.85rem; margin-top: 4px; display: none;"></div>
+      <div style="display: flex; gap: 10px; margin-top: 12px;">
+        <button id="adminLoginSubmitBtn" onclick="submitAdminLogin()" style="margin: 0; flex: 2;">Login as Admin</button>
+        <button onclick="closeAdminLoginModal()" class="cancel-btn" style="margin: 0; flex: 1;">Cancel</button>
+      </div>
+    </div>
   </div>
 
   <footer>
-    © <span id="year"></span> Arirama Selvam - <span id="todayDate"></span>
+    <span>© <span id="year"></span> Arirama Selvam - <span id="todayDate"></span></span>
+    <button type="button" class="admin-footer-btn" onclick="openAdminLoginModal()">🛡️ Admin Login</button>
   </footer>
 
   <!-- Blocked Overlay -->
@@ -1487,6 +1763,10 @@
       `).join('');
       
       // Clear dynamic containers and add first fields
+      memoryUndoStack = [];
+      wishUndoStack = [];
+      cachedHeroDataUrl = "";
+      document.getElementById("heroFile").value = "";
       document.getElementById("memories-inputs").innerHTML = "";
       document.getElementById("plans-inputs").innerHTML = "";
       document.getElementById("surprises-inputs").innerHTML = "";
@@ -1494,11 +1774,125 @@
       addMemoryField();
       addPlanField();
       addWishField();
+      updateUndoButtons();
+      updateWishSizeMeter();
       
       sendWishModal.style.display = "flex";
     };
 
-    window.addMemoryField = function() {
+    const FIRESTORE_SAFE_LIMIT_BYTES = 950 * 1024; // 950 KB safe ceiling under Firestore's 1 MiB doc limit
+    let memoryUndoStack = [];
+    let wishUndoStack = [];
+    let cachedHeroDataUrl = "";
+
+    function updateUndoButtons() {
+      const undoMemBtn = document.getElementById("undoMemoryBtn");
+      const undoWishBtn = document.getElementById("undoWishBtn");
+      if (undoMemBtn) undoMemBtn.disabled = memoryUndoStack.length === 0;
+      if (undoWishBtn) undoWishBtn.disabled = wishUndoStack.length === 0;
+    }
+
+    function renumberMemories() {
+      const container = document.getElementById("memories-inputs");
+      Array.from(container.children).forEach((div, idx) => {
+        const lbl = div.querySelector('.mem-label');
+        const capLbl = div.querySelector('.mem-cap-label');
+        if (lbl) lbl.textContent = `Memory ${idx + 1} - Image`;
+        if (capLbl) capLbl.textContent = `Memory ${idx + 1} - Caption`;
+      });
+    }
+
+    function renumberWishes() {
+      const container = document.getElementById("surprises-inputs");
+      Array.from(container.children).forEach((div, idx) => {
+        const lbl = div.querySelector('.wish-label');
+        if (lbl) lbl.textContent = `Surprise Wish / Blessing ${idx + 1}`;
+      });
+    }
+
+    function buildDraftWishPayload() {
+      const data = {
+        name: currentReceiverName || "",
+        from: currentUsername || 'A Special Friend',
+        eventType: currentReceiverEventType || 'birthday',
+        template: selectedWishTemplate || 'birthday',
+        msg: document.getElementById("customWishMsg").value || "",
+        heroImg: cachedHeroDataUrl || document.getElementById("customWishImg").value || selectedImageUrl || "",
+        memories: [],
+        plans: [],
+        wishes: [],
+        createdAt: new Date().toISOString()
+      };
+
+      document.querySelectorAll('#memories-inputs .form-group').forEach(group => {
+        const imgUrl = group.querySelector('.mem-img')?.value || "";
+        const cachedDataUrl = group.dataset.compressedImg || "";
+        const cap = group.querySelector('.mem-cap')?.value || "";
+        const finalImg = cachedDataUrl || imgUrl;
+        if (finalImg || cap) data.memories.push({ img: finalImg, cap });
+      });
+
+      document.querySelectorAll('#plans-inputs .form-group').forEach(group => {
+        const title = group.querySelector('.plan-title')?.value || "";
+        const desc = group.querySelector('.plan-desc')?.value || "";
+        if (title || desc) data.plans.push({ title, desc });
+      });
+
+      document.querySelectorAll('.surprise-msg').forEach(msgInput => {
+        if (msgInput.value) data.wishes.push(msgInput.value);
+      });
+
+      return data;
+    }
+
+    window.updateWishSizeMeter = function () {
+      const payload = buildDraftWishPayload();
+      const bytes = new Blob([JSON.stringify(payload)]).size;
+      const kb = Math.round(bytes / 1024);
+      const maxKb = Math.round(FIRESTORE_SAFE_LIMIT_BYTES / 1024);
+      const pct = Math.min(100, Math.round((bytes / FIRESTORE_SAFE_LIMIT_BYTES) * 100));
+
+      const textEl = document.getElementById("wishSizeText");
+      const statusEl = document.getElementById("wishSizeStatus");
+      const fillEl = document.getElementById("wishSizeFill");
+      if (!textEl || !statusEl || !fillEl) return bytes;
+
+      textEl.textContent = `📦 Firestore Memory: ${kb} KB / ${maxKb} KB (${pct}%)`;
+      fillEl.style.width = `${pct}%`;
+
+      if (bytes > FIRESTORE_SAFE_LIMIT_BYTES) {
+        fillEl.style.background = "#ef4444";
+        statusEl.style.color = "#ef4444";
+        statusEl.textContent = "FULL / LIMIT EXCEEDED";
+      } else if (pct >= 75) {
+        fillEl.style.background = "#f59e0b";
+        statusEl.style.color = "#d97706";
+        statusEl.textContent = "ALMOST FULL";
+      } else {
+        fillEl.style.background = "#22c55e";
+        statusEl.style.color = "#22c55e";
+        statusEl.textContent = "OK";
+      }
+      return bytes;
+    };
+
+    document.getElementById("customWishMsg").addEventListener("input", updateWishSizeMeter);
+    document.getElementById("customWishImg").addEventListener("input", updateWishSizeMeter);
+    document.getElementById("heroFile").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) {
+        cachedHeroDataUrl = "";
+        updateWishSizeMeter();
+        return;
+      }
+      cachedHeroDataUrl = await compressImage(file, 1200);
+      const bytes = updateWishSizeMeter();
+      if (bytes > FIRESTORE_SAFE_LIMIT_BYTES) {
+        alert("⚠️ Firestore memory limit reached! This hero image makes the wish exceed 950 KB. Please choose a smaller image or use an image URL.");
+      }
+    });
+
+    window.addMemoryField = function(prefill = null) {
       const container = document.getElementById("memories-inputs");
       const i = container.children.length + 1;
       const div = document.createElement('div');
@@ -1507,17 +1901,75 @@
       div.style.background = 'rgba(0,0,0,0.02)';
       div.style.borderRadius = '8px';
       div.style.marginBottom = '10px';
+      if (prefill && prefill.compressedImg) {
+        div.dataset.compressedImg = prefill.compressedImg;
+      }
       div.innerHTML = `
-        <label>Memory ${i} - Image</label>
+        <div class="item-card-header">
+          <label class="mem-label" style="margin:0;">Memory ${i} - Image</label>
+          <button type="button" class="remove-item-btn" onclick="removeMemoryField(this)">✕ Remove</button>
+        </div>
         <div style="display: flex; gap: 10px; align-items: center;">
           <input type="text" class="mem-img" placeholder="Image URL" style="flex: 2;" />
           <span style="font-size: 0.8rem; color: #888;">OR</span>
           <input type="file" class="mem-file" accept="image/*" style="flex: 2; padding: 10px;" />
         </div>
-        <label style="margin-top: 5px;">Memory ${i} - Caption</label>
+        <label class="mem-cap-label" style="margin-top: 5px;">Memory ${i} - Caption</label>
         <input type="text" class="mem-cap" placeholder="Our favorite moment..." />
       `;
+      if (prefill) {
+        div.querySelector('.mem-img').value = prefill.imgUrl || "";
+        div.querySelector('.mem-cap').value = prefill.cap || "";
+      }
+      div.querySelector('.mem-img').addEventListener('input', updateWishSizeMeter);
+      div.querySelector('.mem-cap').addEventListener('input', updateWishSizeMeter);
+      div.querySelector('.mem-file').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) {
+          delete div.dataset.compressedImg;
+          updateWishSizeMeter();
+          return;
+        }
+        div.dataset.compressedImg = await compressImage(file, 600);
+        const bytes = updateWishSizeMeter();
+        if (bytes > FIRESTORE_SAFE_LIMIT_BYTES) {
+          alert("⚠️ Firestore memory full for this wish! Adding this memory exceeds the 950 KB Firestore document limit. You can remove or undo memories to free space.");
+        }
+      });
       container.appendChild(div);
+      if (!prefill) {
+        memoryUndoStack.push({ type: 'added', el: div });
+        updateUndoButtons();
+      }
+      updateWishSizeMeter();
+    };
+
+    window.removeMemoryField = function(btn) {
+      const div = btn.closest('.form-group');
+      if (!div) return;
+      memoryUndoStack.push({
+        type: 'removed',
+        imgUrl: div.querySelector('.mem-img')?.value || "",
+        compressedImg: div.dataset.compressedImg || "",
+        cap: div.querySelector('.mem-cap')?.value || ""
+      });
+      div.remove();
+      renumberMemories();
+      updateUndoButtons();
+      updateWishSizeMeter();
+    };
+
+    window.undoMemoryAction = function() {
+      if (memoryUndoStack.length === 0) return;
+      const last = memoryUndoStack.pop();
+      if (last.type === 'removed') {
+        addMemoryField(last);
+      } else if (last.type === 'added' && last.el && last.el.parentNode) {
+        last.el.remove();
+        renumberMemories();
+        updateWishSizeMeter();
+      }
+      updateUndoButtons();
     };
 
     window.addPlanField = function() {
@@ -1538,16 +1990,54 @@
       container.appendChild(div);
     };
 
-    window.addWishField = function() {
+    window.addWishField = function(prefillMsg = null) {
       const container = document.getElementById("surprises-inputs");
       const i = container.children.length + 1;
       const div = document.createElement('div');
       div.className = 'form-group';
       div.innerHTML = `
-        <label>Surprise Wish / Blessing ${i}</label>
+        <div class="item-card-header">
+          <label class="wish-label" style="margin:0;">Surprise Wish / Blessing ${i}</label>
+          <button type="button" class="remove-item-btn" onclick="removeWishField(this)">✕ Remove</button>
+        </div>
         <textarea class="surprise-msg" style="min-height: 60px;" placeholder="A short heartfelt wish or blessing..."></textarea>
       `;
+      if (prefillMsg !== null) {
+        div.querySelector('.surprise-msg').value = prefillMsg;
+      }
+      div.querySelector('.surprise-msg').addEventListener('input', updateWishSizeMeter);
       container.appendChild(div);
+      if (prefillMsg === null) {
+        wishUndoStack.push({ type: 'added', el: div });
+        updateUndoButtons();
+      }
+      updateWishSizeMeter();
+    };
+
+    window.removeWishField = function(btn) {
+      const div = btn.closest('.form-group');
+      if (!div) return;
+      wishUndoStack.push({
+        type: 'removed',
+        msg: div.querySelector('.surprise-msg')?.value || ""
+      });
+      div.remove();
+      renumberWishes();
+      updateUndoButtons();
+      updateWishSizeMeter();
+    };
+
+    window.undoWishAction = function() {
+      if (wishUndoStack.length === 0) return;
+      const last = wishUndoStack.pop();
+      if (last.type === 'removed') {
+        addWishField(last.msg);
+      } else if (last.type === 'added' && last.el && last.el.parentNode) {
+        last.el.remove();
+        renumberWishes();
+        updateWishSizeMeter();
+      }
+      updateUndoButtons();
     };
 
     window.closeSendWishModal = function () {
@@ -1609,7 +2099,9 @@
 
         // Handle Hero File
         const heroFile = document.getElementById("heroFile").files[0];
-        if (heroFile) data.heroImg = await compressImage(heroFile, 1200);
+        if (heroFile) {
+          data.heroImg = cachedHeroDataUrl || await compressImage(heroFile, 1200);
+        }
 
         // Collect Memories
         const memGroups = document.querySelectorAll('#memories-inputs .form-group');
@@ -1619,7 +2111,8 @@
           const cap = group.querySelector('.mem-cap').value;
           
           let finalImg = imgUrl;
-          if (file) finalImg = await compressImage(file, 600);
+          if (group.dataset.compressedImg) finalImg = group.dataset.compressedImg;
+          else if (file) finalImg = await compressImage(file, 600);
           
           if (finalImg || cap) {
             data.memories.push({ img: finalImg, cap });
@@ -1638,12 +2131,20 @@
           if (msgInput.value) data.wishes.push(msgInput.value);
         });
 
+        // Check Firestore memory / document size limit before saving
+        const payloadBytes = new Blob([JSON.stringify(data)]).size;
+        if (payloadBytes > FIRESTORE_SAFE_LIMIT_BYTES) {
+          const kb = Math.round(payloadBytes / 1024);
+          alert(`⚠️ Firestore Memory Full! Your wish size (${kb} KB) exceeds the safe Firestore limit (950 KB / 1 MB). Please remove or undo some memory photos or use image URLs.`);
+          return;
+        }
+
         // Save to Firestore for permanent sharing
         const docRef = await addDoc(collection(db, "sent_wishes"), data);
         
-        // Generate template URL
+        // Generate template URL (use wish1.html for birthday template)
         let wishUrl;
-        if (selectedWishTemplate === 'wish1') {
+        if (selectedWishTemplate === 'wish1' || selectedWishTemplate === 'birthday') {
           wishUrl = `wish1.html?wish_id=${docRef.id}`;
         } else {
           wishUrl = `template/${selectedWishTemplate}.html?wish_id=${docRef.id}`;
@@ -1653,7 +2154,12 @@
         closeSendWishModal();
       } catch (err) {
         console.error("Failed to save wish", err);
-        alert("Ops! Something went wrong saving your wish. Please try again.");
+        const msg = (err && err.message) ? err.message : "";
+        if (err.code === 'resource-exhausted' || err.code === 'invalid-argument' || /size|exceed|quota|resource|maximum/i.test(msg)) {
+          alert("⚠️ Firestore Memory Full or Quota Exceeded! Please remove some memories/images or free up Firestore storage and try again.");
+        } else {
+          alert("Ops! Something went wrong saving your wish. Please try again.");
+        }
       } finally {
         document.getElementById("finalSendBtn").disabled = false;
         document.getElementById("finalSendBtn").textContent = "Generate Custom Wish 🎉";
@@ -2285,25 +2791,54 @@
       container.appendChild(card);
       const countdownEl = card.querySelector('.countdown');
       function tick() {
-        const now = new Date(); const dist = target - now;
-        if (dist > 0) {
-          const days = Math.floor(dist / (1000 * 60 * 60 * 24));
-          const hours = Math.floor((dist % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-          const minutes = Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60));
-          const seconds = Math.floor((dist % (1000 * 60)) / 1000);
-          countdownEl.textContent = `⏳ ${days}d ${hours}h ${minutes}m ${seconds}s left`;
-          card.classList.remove('today-card');
-        }
-        else if (target.toDateString() === now.toDateString()) {
-          if (evt === 'birthday') countdownEl.textContent = `🎉 Happy Birthday Today!`;
-          else if (evt === 'anniversary') countdownEl.textContent = `🥂 Happy Anniversary Today!`;
-          else if (['diwali', 'pongal', 'christmas', 'eid'].includes(evt)) countdownEl.textContent = `🪔 Happy ${meta.label} Today!`;
-          else countdownEl.textContent = `🎉 Celebrating Today!`;
+        const now = new Date();
+        const isToday = target.toDateString() === now.toDateString();
+
+        if (isToday) {
+          let todayMsg = `🎉 Celebrating Today!`;
+          if (evt === 'birthday') todayMsg = `🎉 Happy Birthday Today!`;
+          else if (evt === 'anniversary') todayMsg = `🥂 Happy Anniversary Today!`;
+          else if (['diwali', 'pongal', 'christmas', 'eid'].includes(evt)) todayMsg = `🪔 Happy ${meta.label} Today!`;
+
+          const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+          const leftToday = Math.max(0, endOfDay - now);
+          const hrs = Math.floor(leftToday / (1000 * 60 * 60));
+          const mins = Math.floor((leftToday % (1000 * 60 * 60)) / (1000 * 60));
+          const secs = Math.floor((leftToday % (1000 * 60)) / 1000);
+          countdownEl.innerHTML = `
+            <span class="countdown-date">${todayMsg}</span>
+            <div class="countdown-grid">
+              <span class="countdown-unit">0d</span>
+              <span class="countdown-unit">${String(hrs).padStart(2, '0')}h</span>
+              <span class="countdown-unit">${String(mins).padStart(2, '0')}m</span>
+              <span class="countdown-unit">${String(secs).padStart(2, '0')}s</span>
+            </div>`;
           card.classList.add('today-card');
+          return;
         }
-        else {
-          countdownEl.textContent = `✅ Celebrated this year`; card.classList.remove('today-card');
+
+        // For upcoming or already-passed-this-year dates, always count down to the next occurrence
+        let nextTarget = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+        if (nextTarget <= now) {
+          nextTarget = new Date(now.getFullYear() + 1, target.getMonth(), target.getDate());
         }
+
+        const dist = nextTarget - now;
+        const days = Math.floor(dist / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((dist % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((dist % (1000 * 60)) / 1000);
+        const dateLabel = nextTarget.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+
+        countdownEl.innerHTML = `
+          <span class="countdown-date">📅 ${dateLabel}</span>
+          <div class="countdown-grid">
+            <span class="countdown-unit">${days}d</span>
+            <span class="countdown-unit">${String(hours).padStart(2, '0')}h</span>
+            <span class="countdown-unit">${String(minutes).padStart(2, '0')}m</span>
+            <span class="countdown-unit">${String(seconds).padStart(2, '0')}s</span>
+          </div>`;
+        card.classList.remove('today-card');
       }
       tick(); countdownIntervals.push(setInterval(tick, 1000));
     }
@@ -2321,6 +2856,8 @@
       }
     };
 
+    let currentUserDocId = null;
+
     async function showDashboard(username = null) {
       document.getElementById("signupContainer").style.display = 'none';
       document.getElementById("loginContainer").style.display = 'none';
@@ -2334,8 +2871,14 @@
         btn.textContent = isGuestMode ? "Back to Login" : "Logout";
       });
 
+      const deleteBtn = document.getElementById("deleteAccountBtn");
+      const deleteBanner = document.getElementById("deleteStatusBanner");
+      deleteBtn.style.display = "none";
+      deleteBanner.style.display = "none";
+
       if (isGuestMode) {
         currentUsername = "Guest";
+        currentUserDocId = null;
         document.getElementById("welcomeMsg").textContent = `👋 Welcome, Guest! (Viewing Public Only)`;
       }
 
@@ -2343,7 +2886,9 @@
         const usersSnapshot = await getDocs(collection(db, "users"));
         const userDoc = usersSnapshot.docs.find(doc => doc.data().uid === currentUser.uid);
         if (userDoc) {
-          const data = userDoc.data(); currentUsername = data.username;
+          const data = userDoc.data();
+          currentUsername = data.username;
+          currentUserDocId = userDoc.id;
           document.getElementById("welcomeMsg").textContent = `👋 Welcome, ${data.username}!`;
           document.getElementById("name").value = data.username || "";
           document.getElementById("dob").value = data.dob || "";
@@ -2353,16 +2898,153 @@
             document.getElementById("adminNavLink").style.display = "block";
           } else {
             document.getElementById("adminNavLink").style.display = "none";
+            deleteBtn.style.display = "block";
+            await checkDeleteRequestStatus();
           }
           
         } else if (username) { 
           currentUsername = username; 
           document.getElementById("welcomeMsg").textContent = `👋 Welcome, ${username}!`; 
           if (username === "admin") document.getElementById("adminNavLink").style.display = "block";
+        } else {
+          // User doc not found — check if account deletion was approved by admin
+          const reqSnap = await getDocs(collection(db, "delete_requests"));
+          const approvedReq = reqSnap.docs.find(d => d.data().uid === currentUser.uid && d.data().status === "approved");
+          if (approvedReq) {
+            try { await currentUser.delete(); } catch (e) { console.warn("Auth delete skipped:", e); }
+            await signOut(auth).catch(() => {});
+            currentUser = null;
+            currentUsername = null;
+            alert("Your account deletion request was approved by Admin. Your account has been deleted.");
+            toggleView('login');
+            return;
+          }
         }
       }
       loadBirthdays();
     }
+
+    async function checkDeleteRequestStatus() {
+      if (!currentUser) return;
+      const deleteBtn = document.getElementById("deleteAccountBtn");
+      const deleteBanner = document.getElementById("deleteStatusBanner");
+      try {
+        const snap = await getDocs(collection(db, "delete_requests"));
+        const userReqs = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .filter(r => r.uid === currentUser.uid);
+
+        const approved = userReqs.find(r => r.status === "approved");
+        if (approved) {
+          try { await currentUser.delete(); } catch (e) { console.warn("Auth delete skipped:", e); }
+          await signOut(auth).catch(() => {});
+          currentUser = null;
+          currentUsername = null;
+          alert("Your account deletion request was approved by Admin. Your account has been deleted.");
+          toggleView('login');
+          return;
+        }
+
+        const pending = userReqs.find(r => r.status === "pending");
+        if (pending) {
+          deleteBtn.disabled = true;
+          deleteBtn.textContent = "⏳ Deletion Pending Approval";
+          deleteBanner.style.display = "block";
+        } else {
+          deleteBtn.disabled = false;
+          deleteBtn.textContent = "🗑️ Delete Account";
+          deleteBanner.style.display = "none";
+        }
+      } catch (e) {
+        console.error("Failed to check delete request status:", e);
+      }
+    }
+
+    window.requestAccountDeletion = async function () {
+      if (!currentUser || isGuestMode || currentUsername === "admin") return;
+      if (!confirm("Are you sure you want to request account deletion? Your request will be sent to the Admin, and your account will only be deleted after Admin approves it.")) {
+        return;
+      }
+      const deleteBtn = document.getElementById("deleteAccountBtn");
+      const deleteBanner = document.getElementById("deleteStatusBanner");
+      try {
+        const snap = await getDocs(collection(db, "delete_requests"));
+        const alreadyPending = snap.docs.some(d => d.data().uid === currentUser.uid && d.data().status === "pending");
+        if (alreadyPending) {
+          deleteBtn.disabled = true;
+          deleteBtn.textContent = "⏳ Deletion Pending Approval";
+          deleteBanner.style.display = "block";
+          alert("You already have a pending account deletion request awaiting Admin approval.");
+          return;
+        }
+
+        await addDoc(collection(db, "delete_requests"), {
+          uid: currentUser.uid,
+          userDocId: currentUserDocId || "",
+          username: currentUsername || "User",
+          email: currentUser.email || "",
+          status: "pending",
+          requestedAt: new Date().toISOString()
+        });
+
+        deleteBtn.disabled = true;
+        deleteBtn.textContent = "⏳ Deletion Pending Approval";
+        deleteBanner.style.display = "block";
+        alert("Account deletion request sent to Admin! Your account will be deleted once Admin clicks Approve.");
+      } catch (err) {
+        alert("Failed to submit delete request: " + err.message);
+      }
+    };
+
+    window.openAdminLoginModal = function () {
+      if (currentUser && currentUsername === "admin") {
+        window.location.href = "admin.html";
+        return;
+      }
+      document.getElementById("adminLoginError").style.display = "none";
+      document.getElementById("adminLoginModal").style.display = "flex";
+    };
+
+    window.closeAdminLoginModal = function () {
+      document.getElementById("adminLoginModal").style.display = "none";
+    };
+
+    window.submitAdminLogin = async function () {
+      const email = document.getElementById("adminLoginEmail").value.trim();
+      const password = document.getElementById("adminLoginPassword").value;
+      const errEl = document.getElementById("adminLoginError");
+      const btn = document.getElementById("adminLoginSubmitBtn");
+
+      if (!email || !password) {
+        errEl.textContent = "Please enter both admin email and password.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+      errEl.style.display = "none";
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        const usersSnap = await getDocs(collection(db, "users"));
+        const userData = usersSnap.docs.find(d => d.data().uid === cred.user.uid)?.data();
+
+        if (userData && userData.username === "admin") {
+          window.location.href = "admin.html";
+        } else {
+          await signOut(auth);
+          errEl.textContent = "Access Denied: This account does not have admin privileges.";
+          errEl.style.display = "block";
+        }
+      } catch (err) {
+        errEl.textContent = err.message || "Admin login failed.";
+        errEl.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Login as Admin";
+      }
+    };
 
     // ---------------------------------------------------------
     // Visitor Logging & Admin Logic

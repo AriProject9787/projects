@@ -298,6 +298,114 @@
             filter: brightness(1.1);
         }
 
+        .btn-success {
+            background: var(--success);
+            color: white;
+            justify-content: center;
+        }
+
+        .btn-success:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: #0f172a;
+            font-weight: 600;
+            justify-content: center;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            border-radius: 6px;
+        }
+
+        .badge-count {
+            margin-left: auto;
+            background: var(--danger);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+
+        .admin-form-panel {
+            padding: 1.1rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(30, 41, 59, 0.45);
+        }
+
+        .admin-form-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            align-items: center;
+        }
+
+        .doc-card-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .doc-card-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-pending { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .status-approved { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+        .status-rejected { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+        .mobile-col-bar {
+            display: none;
+            gap: 8px;
+            padding: 10px 12px;
+            overflow-x: auto;
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .mobile-col-chip {
+            white-space: nowrap;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: var(--surface-dark);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .mobile-col-chip.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
         /* Access Denied / Loader */
         .overlay {
             position: fixed;
@@ -386,11 +494,42 @@
         }
 
         @media (max-width: 768px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+            .navbar {
+                padding: 0.85rem 1rem;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .brand {
+                font-size: 1.05rem;
+            }
+            .mobile-col-bar {
+                display: flex;
+            }
             .main-container {
                 grid-template-columns: 1fr;
+                overflow: visible;
             }
             .sidebar {
                 display: none;
+            }
+            .content-list, .docs-container {
+                overflow: visible;
+            }
+            .detail-view {
+                top: 0;
+            }
+            .doc-card-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .btn {
+                min-height: 40px;
             }
         }
     </style>
@@ -422,26 +561,36 @@
         </div>
     </nav>
 
+    <!-- Mobile Collection Bar (Android / Small Screens) -->
+    <div class="mobile-col-bar" id="mobileColBar">
+        <button type="button" class="mobile-col-chip active" data-col="delete_requests">🗑️ Requests <span id="mobileReqBadge"></span></button>
+        <button type="button" class="mobile-col-chip" data-col="birthdays">🎂 Birthdays</button>
+        <button type="button" class="mobile-col-chip" data-col="users">👥 Users</button>
+        <button type="button" class="mobile-col-chip" data-col="visitor_logs">📊 Logs</button>
+        <button type="button" class="mobile-col-chip" data-col="sent_wishes">🎁 Wishes</button>
+        <button type="button" class="mobile-col-chip" data-col="blocklist">🚫 Blocklist</button>
+    </div>
+
     <!-- Main Dashboard -->
     <main class="main-container">
         <!-- Step 1: Sidebar (Collections) -->
         <aside class="sidebar">
             <h3 class="sidebar-title">Firestore Collections</h3>
             <ul class="collection-list" id="collectionList">
-                <li class="collection-item active" data-col="visitor_logs">
-                    <span>📊</span> Visitor Logs
-                </li>
-                <li class="collection-item" data-col="contact_messages">
-                    <span>✉️</span> Contact Messages
-                </li>
-                <li class="collection-item" data-col="sent_wishes">
-                    <span>🎁</span> Sent Wishes
+                <li class="collection-item active" data-col="delete_requests">
+                    <span>🗑️</span> Delete Requests <span class="badge-count hidden" id="sidebarReqBadge">0</span>
                 </li>
                 <li class="collection-item" data-col="birthdays">
                     <span>🎂</span> Birthdays
                 </li>
                 <li class="collection-item" data-col="users">
                     <span>👥</span> User Accounts
+                </li>
+                <li class="collection-item" data-col="visitor_logs">
+                    <span>📊</span> Visitor Logs
+                </li>
+                <li class="collection-item" data-col="sent_wishes">
+                    <span>🎁</span> Sent Wishes
                 </li>
                 <li class="collection-item" data-col="blocklist">
                     <span>🚫</span> Blocklist (IPs)
@@ -455,9 +604,49 @@
                 <input type="text" id="adminNewEntryVal" class="input-text" placeholder="Add IP to block..." />
                 <button onclick="adminHandleAddEntry()" class="btn btn-primary">Add</button>
             </div>
+
+            <!-- Add Birthday Form -->
+            <div id="addBirthdayControls" class="admin-form-panel hidden">
+                <div class="admin-form-title">➕ Add New Birthday / Celebration</div>
+                <div class="admin-form-grid">
+                    <input type="text" id="adminBdayName" class="input-text" placeholder="Name or Event Title" />
+                    <input type="date" id="adminBdayDob" class="input-text" />
+                    <select id="adminBdayType" class="input-text">
+                        <option value="birthday">🎂 Birthday</option>
+                        <option value="anniversary">💍 Anniversary</option>
+                        <option value="diwali">🪔 Diwali</option>
+                        <option value="pongal">🌾 Pongal</option>
+                        <option value="christmas">🎄 Christmas</option>
+                        <option value="eid">🌙 Eid</option>
+                        <option value="milestone">🎓 Milestone</option>
+                    </select>
+                    <select id="adminBdayVisibility" class="input-text">
+                        <option value="public" selected>🌍 Public</option>
+                        <option value="private">🔒 Private</option>
+                    </select>
+                    <button onclick="adminAddBirthday()" class="btn btn-primary">Add Birthday</button>
+                </div>
+            </div>
+
+            <!-- Add User Form -->
+            <div id="addUserControls" class="admin-form-panel hidden">
+                <div class="admin-form-title">➕ Add New User Account</div>
+                <div class="admin-form-grid">
+                    <input type="text" id="adminUserUsername" class="input-text" placeholder="Username" />
+                    <input type="email" id="adminUserEmail" class="input-text" placeholder="Email" />
+                    <input type="password" id="adminUserPassword" class="input-text" placeholder="Password (min 6 chars)" />
+                    <input type="date" id="adminUserDob" class="input-text" title="Date of Birth" />
+                    <select id="adminUserVisibility" class="input-text">
+                        <option value="public" selected>🌍 Public</option>
+                        <option value="private">🔒 Private</option>
+                    </select>
+                    <button onclick="adminAddUser()" class="btn btn-primary">Add User</button>
+                </div>
+            </div>
+
             <div class="list-header">
                 <div>
-                    <h2 id="currentColTitle">Visitor Logs</h2>
+                    <h2 id="currentColTitle">Delete Requests</h2>
                     <p id="docCount" style="font-size: 0.8rem; color: var(--text-muted);">0 documents</p>
                 </div>
                 <button class="btn btn-outline" onclick="refreshDocs()">
@@ -491,8 +680,14 @@
                     <!-- Fields injected here -->
                 </div>
 
-                <div class="detail-actions">
-                    <button id="deleteEntryBtn" class="btn btn-danger">
+                <div class="detail-actions" id="detailActions">
+                    <button id="approveDeleteBtn" class="btn btn-success hidden" style="flex:1;">
+                        <span>✅</span> Approve &amp; Delete Account
+                    </button>
+                    <button id="rejectDeleteBtn" class="btn btn-warning hidden" style="flex:1;">
+                        <span>❌</span> Reject
+                    </button>
+                    <button id="deleteEntryBtn" class="btn btn-danger" style="flex:1;">
                         <span>🗑️</span> Delete Document
                     </button>
                 </div>
@@ -502,8 +697,8 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import { getAuth, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
         import firebaseConfig from "./firebase-config.js";
 
@@ -511,42 +706,77 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        let currentCollection = "visitor_logs";
+        // Secondary app so admin can create new user accounts without signing out
+        const secondaryApp = initializeApp(firebaseConfig, "SecondaryAdminHelper");
+        const secondaryAuth = getAuth(secondaryApp);
+
+        let currentCollection = "delete_requests";
         let selectedDocId = "";
+        let selectedDocData = null;
         let adminUser = null;
 
-        // Initialize UI
-        document.querySelectorAll('.collection-item').forEach(item => {
-            item.addEventListener('click', () => {
-                document.querySelectorAll('.collection-item').forEach(i => i.classList.remove('active'));
-                item.classList.add('active');
-                currentCollection = item.getAttribute('data-col');
-                document.getElementById('currentColTitle').textContent = item.textContent.replace(/[^\w\s]/gi, '').trim();
-                
-                // Show/hide block controls
-                if (currentCollection === 'blocklist') {
-                    document.getElementById('blockControls').classList.remove('hidden');
-                } else {
-                    document.getElementById('blockControls').classList.add('hidden');
-                }
-                
-                refreshDocs();
-                closeDetail();
+        const colTitles = {
+            delete_requests: "Delete Requests",
+            birthdays: "Birthdays",
+            users: "User Accounts",
+            visitor_logs: "Visitor Logs",
+            sent_wishes: "Sent Wishes",
+            blocklist: "Blocklist (IPs)"
+        };
+
+        function switchCollection(col) {
+            currentCollection = col;
+            document.querySelectorAll('.collection-item').forEach(i => {
+                i.classList.toggle('active', i.getAttribute('data-col') === col);
             });
+            document.querySelectorAll('.mobile-col-chip').forEach(i => {
+                i.classList.toggle('active', i.getAttribute('data-col') === col);
+            });
+            document.getElementById('currentColTitle').textContent = colTitles[col] || col;
+
+            document.getElementById('blockControls').classList.toggle('hidden', col !== 'blocklist');
+            document.getElementById('addBirthdayControls').classList.toggle('hidden', col !== 'birthdays');
+            document.getElementById('addUserControls').classList.toggle('hidden', col !== 'users');
+
+            refreshDocs();
+            closeDetail();
+        }
+
+        // Initialize UI listeners
+        document.querySelectorAll('.collection-item').forEach(item => {
+            item.addEventListener('click', () => switchCollection(item.getAttribute('data-col')));
         });
+        document.querySelectorAll('.mobile-col-chip').forEach(chip => {
+            chip.addEventListener('click', () => switchCollection(chip.getAttribute('data-col')));
+        });
+
+        async function updatePendingBadge() {
+            try {
+                const snap = await getDocs(collection(db, "delete_requests"));
+                const pendingCount = snap.docs.filter(d => d.data().status === "pending").length;
+                const sBadge = document.getElementById("sidebarReqBadge");
+                const mBadge = document.getElementById("mobileReqBadge");
+                if (pendingCount > 0) {
+                    sBadge.textContent = pendingCount;
+                    sBadge.classList.remove("hidden");
+                    mBadge.textContent = `(${pendingCount})`;
+                } else {
+                    sBadge.classList.add("hidden");
+                    mBadge.textContent = "";
+                }
+            } catch (e) { console.warn("Badge update failed", e); }
+        }
 
         // Auth Logic
         onAuthStateChanged(auth, async (user) => {
             if (user) {
-                // Check if user is admin
-                // Based on index.html logic, "admin" is checked by username in 'users' collection or just string "admin"
-                // Here we will check if the user is the one with username 'admin'
                 const usersSnap = await getDocs(collection(db, "users"));
                 const userData = usersSnap.docs.find(d => d.data().uid === user.uid)?.data();
                 
                 if (userData && userData.username === 'admin') {
                     adminUser = user;
                     document.getElementById('authOverlay').classList.add('hidden');
+                    updatePendingBadge();
                     refreshDocs();
                 } else {
                     document.getElementById('authOverlay').classList.add('hidden');
@@ -566,13 +796,11 @@
         window.refreshDocs = async function() {
             const container = document.getElementById('adminDocs');
             container.innerHTML = '<div style="padding: 2rem; text-align: center;"><span class="loader"></span></div>';
+            updatePendingBadge();
             
             try {
-                // Get most recent docs first
                 let q = query(collection(db, currentCollection), limit(100));
-                
-                // Try ordering by timestamp if it exists (for logs)
-                if (currentCollection === 'visitor_logs' || currentCollection === 'contact_messages') {
+                if (currentCollection === 'visitor_logs') {
                     q = query(collection(db, currentCollection), orderBy('timestamp', 'desc'), limit(100));
                 }
 
@@ -585,23 +813,54 @@
                     return;
                 }
 
-                snap.forEach(docSnap => {
-                    const data = docSnap.data();
+                const docsList = snap.docs.map(d => ({ id: d.id, data: d.data() }));
+                if (currentCollection === 'delete_requests') {
+                    // Pending requests first
+                    docsList.sort((a, b) => (a.data.status === 'pending' ? -1 : 1) - (b.data.status === 'pending' ? -1 : 1));
+                }
+
+                docsList.forEach(({ id, data }) => {
                     const card = document.createElement('div');
                     card.className = 'doc-card';
-                    card.onclick = () => selectDocument(docSnap.id, data);
+                    card.onclick = () => selectDocument(id, data);
                     
                     let preview = "No data preview available";
-                    if (currentCollection === 'visitor_logs') preview = `${data.username || 'Guest'} - ${data.public_ip || 'No IP'}`;
-                    else if (currentCollection === 'contact_messages') preview = `${data.name || 'Anonymous'}: ${data.message?.substring(0, 30)}...`;
-                    else if (currentCollection === 'birthdays') preview = `${data.name} (${data.dob})`;
-                    else if (currentCollection === 'users') preview = `${data.username} (${data.email || 'No email'})`;
-                    else if (currentCollection === 'blocklist') preview = `Blocked IP: ${data.ip}`;
-                    else if (currentCollection === 'sent_wishes') preview = `To: ${data.name} From: ${data.from}`;
+                    let actionsHTML = "";
+
+                    if (currentCollection === 'visitor_logs') {
+                        preview = `${data.username || 'Guest'} - ${data.public_ip || 'No IP'}`;
+                    } else if (currentCollection === 'birthdays') {
+                        preview = `${data.name || 'Unnamed'} (${data.dob || 'No DOB'}) · ${data.visibility || 'public'}`;
+                        actionsHTML = `<button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); quickDeleteDoc('birthdays', '${id}', '${(data.name || 'this birthday').replace(/'/g, "\\'")}')">Remove</button>`;
+                    } else if (currentCollection === 'users') {
+                        preview = `${data.username || 'User'} (${data.email || 'No email'}) · DOB: ${data.dob || 'N/A'}`;
+                        if (data.username !== 'admin') {
+                            actionsHTML = `<button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); quickDeleteUser('${id}', '${data.uid || ''}', '${(data.username || 'this user').replace(/'/g, "\\'")}')">Remove</button>`;
+                        }
+                    } else if (currentCollection === 'delete_requests') {
+                        const status = data.status || 'pending';
+                        const statusPill = `<span class="status-pill status-${status}">${status}</span>`;
+                        preview = `${data.username || 'User'} (${data.email || 'No email'}) ${statusPill}`;
+                        if (status === 'pending') {
+                            actionsHTML = `
+                                <button class="btn btn-success btn-sm" onclick="event.stopPropagation(); approveDeleteRequest('${id}')">✅ Approve</button>
+                                <button class="btn btn-warning btn-sm" onclick="event.stopPropagation(); rejectDeleteRequest('${id}')">❌ Reject</button>
+                            `;
+                        }
+                    } else if (currentCollection === 'blocklist') {
+                        preview = `Blocked IP: ${data.ip}`;
+                    } else if (currentCollection === 'sent_wishes') {
+                        preview = `To: ${data.name} From: ${data.from}`;
+                    }
 
                     card.innerHTML = `
-                        <div class="doc-id">${docSnap.id}</div>
-                        <div class="doc-preview">${preview}</div>
+                        <div class="doc-card-row">
+                            <div>
+                                <div class="doc-id">${id}</div>
+                                <div class="doc-preview">${preview}</div>
+                            </div>
+                            ${actionsHTML ? `<div class="doc-card-actions">${actionsHTML}</div>` : ''}
+                        </div>
                     `;
                     container.appendChild(card);
                 });
@@ -612,8 +871,8 @@
 
         function selectDocument(id, data) {
             selectedDocId = id;
+            selectedDocData = data;
             
-            // Highlight active card
             document.querySelectorAll('.doc-card').forEach(c => c.classList.remove('active'));
             const clickedCard = Array.from(document.querySelectorAll('.doc-card')).find(c => c.querySelector('.doc-id').textContent === id);
             if (clickedCard) clickedCard.classList.add('active');
@@ -622,6 +881,10 @@
             document.getElementById('fieldsContent').classList.remove('hidden');
             document.getElementById('selectedDocId').textContent = id;
             document.getElementById('detailView').classList.add('open');
+
+            const isPendingDeleteReq = currentCollection === 'delete_requests' && data.status === 'pending';
+            document.getElementById('approveDeleteBtn').classList.toggle('hidden', !isPendingDeleteReq);
+            document.getElementById('rejectDeleteBtn').classList.toggle('hidden', !isPendingDeleteReq);
 
             const container = document.getElementById('fieldsContainer');
             container.innerHTML = "";
@@ -664,6 +927,171 @@
                 }
             }
         });
+
+        document.getElementById('approveDeleteBtn').addEventListener('click', () => {
+            if (selectedDocId) approveDeleteRequest(selectedDocId);
+        });
+
+        document.getElementById('rejectDeleteBtn').addEventListener('click', () => {
+            if (selectedDocId) rejectDeleteRequest(selectedDocId);
+        });
+
+        window.quickDeleteDoc = async function(col, id, label) {
+            if (!confirm(`Remove "${label}" from ${col}?`)) return;
+            try {
+                await deleteDoc(doc(db, col, id));
+                if (selectedDocId === id) closeDetail();
+                refreshDocs();
+            } catch (err) {
+                alert("Failed to remove: " + err.message);
+            }
+        };
+
+        window.quickDeleteUser = async function(userDocId, uid, username) {
+            if (!confirm(`Remove user "${username}" and their birthday entries?`)) return;
+            try {
+                await deleteDoc(doc(db, "users", userDocId));
+                if (uid) {
+                    const bdaySnap = await getDocs(collection(db, "birthdays"));
+                    const userBdays = bdaySnap.docs.filter(d => d.data().uid === uid);
+                    for (const b of userBdays) {
+                        await deleteDoc(doc(db, "birthdays", b.id));
+                    }
+                }
+                if (selectedDocId === userDocId) closeDetail();
+                refreshDocs();
+            } catch (err) {
+                alert("Failed to remove user: " + err.message);
+            }
+        };
+
+        window.approveDeleteRequest = async function(reqId) {
+            if (!confirm("Approve this deletion request and permanently delete the user's account data?")) return;
+            try {
+                const reqSnap = await getDocs(collection(db, "delete_requests"));
+                const reqDoc = reqSnap.docs.find(d => d.id === reqId);
+                if (!reqDoc) { alert("Request not found."); return; }
+                const reqData = reqDoc.data();
+
+                // 1. Delete user doc from 'users'
+                const usersSnap = await getDocs(collection(db, "users"));
+                const matchingUsers = usersSnap.docs.filter(d => d.id === reqData.userDocId || (reqData.uid && d.data().uid === reqData.uid));
+                for (const u of matchingUsers) {
+                    await deleteDoc(doc(db, "users", u.id));
+                }
+
+                // 2. Delete user's birthdays
+                if (reqData.uid) {
+                    const bdaySnap = await getDocs(collection(db, "birthdays"));
+                    const matchingBdays = bdaySnap.docs.filter(d => d.data().uid === reqData.uid);
+                    for (const b of matchingBdays) {
+                        await deleteDoc(doc(db, "birthdays", b.id));
+                    }
+                }
+
+                // 3. Mark request as approved
+                await updateDoc(doc(db, "delete_requests", reqId), {
+                    status: "approved",
+                    resolvedAt: new Date().toISOString(),
+                    resolvedBy: adminUser ? adminUser.email : "admin"
+                });
+
+                alert(`Account for "${reqData.username || reqData.email}" approved & deleted!`);
+                closeDetail();
+                refreshDocs();
+            } catch (err) {
+                alert("Approval failed: " + err.message);
+            }
+        };
+
+        window.rejectDeleteRequest = async function(reqId) {
+            if (!confirm("Reject this account deletion request?")) return;
+            try {
+                await updateDoc(doc(db, "delete_requests", reqId), {
+                    status: "rejected",
+                    resolvedAt: new Date().toISOString(),
+                    resolvedBy: adminUser ? adminUser.email : "admin"
+                });
+                alert("Request rejected.");
+                closeDetail();
+                refreshDocs();
+            } catch (err) {
+                alert("Reject failed: " + err.message);
+            }
+        };
+
+        window.adminAddBirthday = async function() {
+            const name = document.getElementById("adminBdayName").value.trim();
+            const dob = document.getElementById("adminBdayDob").value;
+            const eventType = document.getElementById("adminBdayType").value || "birthday";
+            const visibility = document.getElementById("adminBdayVisibility").value || "public";
+
+            if (!name || !dob) {
+                alert("Please enter both name/title and date.");
+                return;
+            }
+            try {
+                await addDoc(collection(db, "birthdays"), {
+                    uid: adminUser ? adminUser.uid : "admin",
+                    name,
+                    dob,
+                    eventType,
+                    visibility,
+                    addedBy: "admin"
+                });
+                document.getElementById("adminBdayName").value = "";
+                document.getElementById("adminBdayDob").value = "";
+                alert("Birthday / celebration added!");
+                refreshDocs();
+            } catch (err) {
+                alert("Failed to add birthday: " + err.message);
+            }
+        };
+
+        window.adminAddUser = async function() {
+            const username = document.getElementById("adminUserUsername").value.trim();
+            const email = document.getElementById("adminUserEmail").value.trim();
+            const password = document.getElementById("adminUserPassword").value;
+            const dob = document.getElementById("adminUserDob").value;
+            const visibility = document.getElementById("adminUserVisibility").value || "public";
+
+            if (!username || !email || !password || !dob) {
+                alert("Please fill in username, email, password, and DOB.");
+                return;
+            }
+            try {
+                const cred = await createUserWithEmailAndPassword(secondaryAuth, email, password);
+                const newUid = cred.user.uid;
+                await signOut(secondaryAuth);
+
+                await addDoc(collection(db, "users"), {
+                    uid: newUid,
+                    username,
+                    email,
+                    dob,
+                    visibility,
+                    password
+                });
+
+                await addDoc(collection(db, "birthdays"), {
+                    uid: newUid,
+                    name: username,
+                    dob,
+                    eventType: "birthday",
+                    visibility,
+                    addedBy: "admin"
+                });
+
+                document.getElementById("adminUserUsername").value = "";
+                document.getElementById("adminUserEmail").value = "";
+                document.getElementById("adminUserPassword").value = "";
+                document.getElementById("adminUserDob").value = "";
+                alert(`User "${username}" and their birthday added successfully!`);
+                refreshDocs();
+            } catch (err) {
+                alert("Failed to add user: " + err.message);
+            }
+        };
 
         window.adminHandleAddEntry = async function() {
             const input = document.getElementById("adminNewEntryVal");
